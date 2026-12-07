@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dadar Carnival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one centered parchment card floating in an underwater scene, plank ribbon above, bubbles drifting up. */
+  :root {
+    --deep: #06235a;
+    --navy: #0f2a6b;
+    --ocean: #0b6fb8;
+    --aqua: #38b6e8;
+    --parchment: #f6ecd2;
+    --parchment-edge: #e3d2a6;
+    --plank: #b07a3d;
+    --plank-dark: #7a4d1f;
+    --pearl-pink: #f4a6d7;
+    --pearl-lilac: #b9a4f5;
+    --error: #b3261e;
+    --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+    --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { min-height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    color: var(--navy);
+    background:
+      radial-gradient(ellipse 80% 40% at 50% -5%, rgba(255,255,255,.45), transparent 60%),
+      linear-gradient(180deg, #1ea1de 0%, var(--ocean) 35%, #0a4a95 70%, var(--deep) 100%);
+    background-attachment: fixed;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-top: max(24px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Light rays + bubbles */
+  .rays {
+    position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(105deg, transparent 0 60px, rgba(255,255,255,.05) 60px 100px);
+    mask-image: linear-gradient(180deg, #000, transparent 70%);
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+  }
+  .bubbles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .bubbles i {
+    position: absolute; bottom: -40px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.65);
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), rgba(255,255,255,.08) 60%);
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    from { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    to { transform: translateY(-115vh) translateX(18px); opacity: 0; }
+  }
+
+  main { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+  .presents { color: #fff; font-weight: 800; letter-spacing: .18em; font-size: .72rem; text-transform: uppercase; text-align: center; text-shadow: 0 1px 6px rgba(0,30,90,.5); }
+  .presents b { display: block; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .02em; text-transform: none; margin-bottom: 2px; }
+
+  h1 {
+    margin: 0; text-align: center; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(2.8rem, 15vw, 4.4rem); line-height: .92; letter-spacing: .01em; text-transform: uppercase;
+    background: linear-gradient(180deg, #ffffff 0%, #e6e0ff 40%, var(--pearl-lilac) 70%, var(--pearl-pink) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 0 #1b3f9e) drop-shadow(0 6px 10px rgba(0,20,80,.45));
+    text-wrap: balance;
+  }
+
+  .plank {
+    position: relative; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: #3a2208;
+    padding: 9px 26px; border-radius: 10px; text-align: center;
+    background: linear-gradient(180deg, #d9a766, var(--plank));
+    border: 2px solid var(--plank-dark);
+    box-shadow: 0 4px 0 rgba(122,77,31,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+
+  .card {
+    width: 100%; background: var(--parchment);
+    border: 3px solid var(--parchment-edge); border-radius: 26px;
+    padding: 26px 22px 24px;
+    box-shadow: 0 0 0 5px rgba(255,255,255,.35), 0 18px 40px rgba(0,25,80,.45);
+  }
+  .card h2 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; color: var(--navy); text-align: center; text-wrap: balance; }
+  .card .sub { margin: 0 0 20px; text-align: center; font-size: .95rem; color: #3b4f86; }
+
+  form { display: flex; flex-direction: column; gap: 6px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  label, legend { font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); padding: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+
+  input[type="text"], input[type="number"] {
+    width: 100%; font: inherit; font-weight: 700; font-size: 1.05rem; color: var(--navy);
+    background: #fffdf5; border: 2.5px solid var(--navy); border-radius: 14px; padding: 13px 14px;
+  }
+  input::placeholder { color: #8a95b8; font-weight: 600; }
+  input:focus-visible, .seg input:focus-visible + span, button:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
+  input[aria-invalid="true"] { border-color: var(--error); }
+
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .seg label { margin: 0; cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 1rem; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg span {
+    display: block; text-align: center; padding: 13px 8px; border-radius: 14px; font-weight: 800;
+    background: #fffdf5; color: var(--navy); border: 2.5px solid var(--navy);
+    transition: background .15s, color .15s;
+  }
+  .seg input:checked + span { background: var(--navy); color: #fff; box-shadow: inset 0 0 0 2px var(--aqua); }
+
+  .err { color: var(--error); font-size: .85rem; font-weight: 700; min-height: 1.1em; margin: 0; }
+
+  button.go {
+    font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: #fff; cursor: pointer;
+    background: linear-gradient(180deg, #2a55c4, var(--navy)); border: 0; border-radius: 16px; padding: 15px;
+    box-shadow: 0 5px 0 #071a4a, 0 10px 18px rgba(0,25,80,.35);
+    transition: transform .08s, box-shadow .08s;
+  }
+  button.go:active { transform: translateY(3px); box-shadow: 0 2px 0 #071a4a; }
+  button.go[disabled] { opacity: .7; cursor: default; }
+
+  .done { text-align: center; padding: 6px 0 2px; }
+  .done .pearl {
+    width: 74px; height: 74px; margin: 0 auto 12px; border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff, #efe4ff 40%, var(--pearl-lilac) 75%, var(--pearl-pink));
+    box-shadow: 0 6px 16px rgba(80,60,160,.4);
+  }
+  .done p { margin: 6px 0 0; color: #3b4f86; }
+
+  .tag { color: rgba(255,255,255,.9); font-size: .8rem; font-weight: 700; text-align: center; text-shadow: 0 1px 4px rgba(0,30,90,.6); }
+
+  @media (prefers-reduced-motion: reduce) { .bubbles i { animation: none; opacity: .5; } button.go { transition: none; } }
+</style>
+</head>
+<body>
+<div class="rays" aria-hidden="true"></div>
+<div class="bubbles" aria-hidden="true" id="bubbles"></div>
+
+<main>
+  <div class="presents"><b>Seabuzz</b>Presents</div>
+  <h1>Dadar<br>Carnival</h1>
+  <div class="plank">Plan · Book · Be a Part of the Magic!</div>
+
+  <section class="card" aria-live="polite">
+    <div id="formView">
+      <h2>Join the fun</h2>
+      <p class="sub">Tell us a little about you. It takes ten seconds.</p>
+      <form id="regForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Your full name">
+          <p class="err" id="nameErr"></p>
+        </div>
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="Years">
+          <p class="err" id="ageErr"></p>
+        </div>
+        <fieldset>
+          <legend>Gender</legend>
+          <div class="seg">
+            <label><input type="radio" name="gender" value="Male"><span>Male</span></label>
+            <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+          </div>
+          <p class="err" id="genderErr"></p>
+        </fieldset>
+        <p class="err" id="formErr"></p>
+        <button class="go" id="submitBtn" type="submit">Submit</button>
+      </form>
+    </div>
+
+    <div class="done" id="thanksView" hidden>
+      <div class="pearl"></div>
+      <h2>Thank you, <span id="thanksName"></span>!</h2>
+      <p>You're registered for Dadar Carnival. See you there.</p>
+    </div>
+
+    <div class="done" id="alreadyView" hidden>
+      <div class="pearl"></div>
+      <h2>Already registered</h2>
+      <p>This phone has already submitted an entry. Each phone can enter once.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  // Paste the Google Apps Script web app URL here (see SETUP.md). Leave empty to test locally.
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbzKLkY5GfKhEXGCrUaOiAB3oW2bknjEGu7Iu1MrySFqRnAs-EiUmU5CqKbcsbIyywdbsA/exec";
+
+  var KEY = "dadar_carnival_registered";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---- one entry per phone: cookie + localStorage ----
+  function hasEntered() {
+    try { if (localStorage.getItem(KEY)) return true; } catch (e) {}
+    return document.cookie.split("; ").some(function (c) { return c.indexOf(KEY + "=") === 0; });
+  }
+  function markEntered(name) {
+    try { localStorage.setItem(KEY, JSON.stringify({ name: name, at: Date.now() })); } catch (e) {}
+    document.cookie = KEY + "=1; max-age=" + 60 * 60 * 24 * 365 + "; path=/; SameSite=Lax";
+  }
+  function show(view) {
+    $("formView").hidden = view !== "form";
+    $("thanksView").hidden = view !== "thanks";
+    $("alreadyView").hidden = view !== "already";
+  }
+
+  if (hasEntered()) show("already");
+
+  // ---- validation ----
+  function setErr(id, msg, input) {
+    $(id).textContent = msg || "";
+    if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+  function validate() {
+    var name = $("name").value.trim().replace(/\s+/g, " ");
+    var age = parseInt($("age").value, 10);
+    var g = document.querySelector('input[name="gender"]:checked');
+    var ok = true;
+    if (name.length < 2) { setErr("nameErr", "Please enter your name.", $("name")); ok = false; } else setErr("nameErr", "", $("name"));
+    if (!(age >= 1 && age <= 120)) { setErr("ageErr", "Enter an age between 1 and 120.", $("age")); ok = false; } else setErr("ageErr", "", $("age"));
+    if (!g) { setErr("genderErr", "Please choose one."); ok = false; } else setErr("genderErr", "");
+    return ok ? { name: name, age: age, gender: g.value } : null;
+  }
+
+  // ---- submit ----
+  $("regForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (hasEntered()) { show("already"); return; }
+    var data = validate();
+    if (!data) return;
+    var btn = $("submitBtn");
+    btn.disabled = true; btn.textContent = "Sending…"; setErr("formErr", "");
+
+    var done = function () { markEntered(data.name); $("thanksName").textContent = data.name.split(" ")[0]; show("thanks"); };
+    var fail = function () { btn.disabled = false; btn.textContent = "Submit"; setErr("formErr", "Couldn't send. Check your connection and try again."); };
+
+    if (!ENDPOINT) { done(); return; }
+    fetch(ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data)
+    }).then(done).catch(fail);
+  });
+
+  // ---- bubbles ----
+  var host = $("bubbles");
+  for (var i = 0; i < 16; i++) {
+    var b = document.createElement("i"), s = 8 + Math.random() * 26;
+    b.style.cssText = "left:" + (Math.random() * 100) + "%;width:" + s + "px;height:" + s + "px;animation-duration:" + (9 + Math.random() * 12) + "s;animation-delay:-" + (Math.random() * 18) + "s";
+    host.appendChild(b);
+  }
+})();
+</script>
+</body>
+</html>
